@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallo Tutor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Font Awesome for functional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Hallo Tutor</h1>
+        <div class="controls-top">
+            <button id="transcript-toggle-btn" class="icon-btn" title="Show Transcript">
+                <i class="fa-solid fa-message"></i>
+            </button>
+            <button id="settings-btn" class="icon-btn" title="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="visualizer-container">
+            <div id="orb"></div>
+        </div>
+        <div id="status-text">Tips: Click the mic to speak</div>
+    </main>
+
+    <div class="bottom-controls">
+        <div class="input-wrapper">
+            <input type="text" id="chat-input" placeholder="Nachricht schreiben...">
+            <button id="send-btn" title="Nachricht senden">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+        <button id="mic-btn" title="Start/Stop Speaking">
+            <i class="fa-solid fa-microphone"></i>
+        </button>
+    </div>
+
+    <!-- Transcript Slide-up Panel -->
+    <div id="transcript-container">
+        <div class="transcript-header">
+            <h3>Transcript</h3>
+            <button id="close-transcript" class="icon-btn"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div id="chat-history">
+            <!-- Messages go here -->
+            <div class="message ai">Hallo! I am your German tutor. Speak to me to start learning.</div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            
+            <div class="form-group">
+                <label for="setting-level">German Level</label>
+                <select id="setting-level">
+                    <option value="A1">A1 - Beginner</option>
+                    <option value="A2" selected>A2 - Elementary</option>
+                    <option value="B1">B1 - Intermediate</option>
+                    <option value="B2">B2 - Upper Intermediate</option>
+                    <option value="C1">C1 - Advanced</option>
+                    <option value="C2">C2 - Mastery</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="setting-voice">AI Voice</label>
+                <select id="setting-voice">
+                    <option value="">Default Browser Voice</option>
+                    <!-- Populated by JS -->
+                </select>
+                <div style="margin-top: 10px;">
+                    <label style="font-size: 0.85rem;">Speech Rate: <span id="rate-value">0.9</span></label>
+                    <input type="range" id="voice-rate" min="0.5" max="1.5" step="0.1" value="0.9" style="width: 100%; margin-top: 5px;">
+                </div>
+                <div style="margin-top: 10px;">
+                    <label style="font-size: 0.85rem;">Pitch: <span id="pitch-value">1.1</span></label>
+                    <input type="range" id="voice-pitch" min="0.5" max="2" step="0.1" value="1.1" style="width: 100%; margin-top: 5px;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="setting-url">LM Studio Server URL</label>
+                <input type="text" id="setting-url" value="http://127.0.0.1:1234">
+                <button id="refresh-models-btn" class="icon-btn" style="font-size: 0.9rem; margin-top: 5px; background: #333; border-radius: 4px; padding: 5px 10px;">
+                    <i class="fa-solid fa-sync"></i> Refresh Models
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label for="setting-model">Model Selection</label>
+                <select id="setting-model">
+                    <option value="" disabled selected>Select a model...</option>
+                </select>
+                <small style="color: #888; display: block; margin-top: 5px;">Or type manually:</small>
+                <input type="text" id="manual-model-input" placeholder="e.g., llama-3-8b" style="margin-top: 5px;">
+            </div>
+
+            <button id="save-settings" class="close-btn">Save & Close</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
